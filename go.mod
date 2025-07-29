@@ -3,7 +3,9 @@ module github.com/joshcarp/grpctl
 go 1.19
 
 require (
+	cloud.google.com/go/billing v1.7.0
 	github.com/bufbuild/connect-go v1.1.0
+	github.com/davecgh/go-spew v1.1.1
 	github.com/googleapis/gax-go/v2 v2.6.0
 	github.com/spf13/cobra v1.4.1-0.20220318100158-f848943afd72
 	github.com/stretchr/testify v1.7.0
@@ -15,8 +17,6 @@ require (
 )
 
 require (
-	cloud.google.com/go/billing v1.7.0 // indirect
-	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/golang/protobuf v1.5.2 // indirect
 	github.com/inconshreveable/mousetrap v1.0.0 // indirect
 	github.com/kr/text v0.2.0 // indirect
