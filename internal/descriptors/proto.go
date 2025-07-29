@@ -85,13 +85,13 @@ func MakeTemplate(md protoreflect.MessageDescriptor, path []protoreflect.Message
 		case protoreflect.Sint32Kind:
 			val = protoreflect.ValueOfInt32(1)
 		case protoreflect.Uint32Kind:
-			val = protoreflect.ValueOfInt32(1)
+			val = protoreflect.ValueOfUint32(1)
 		case protoreflect.Int64Kind:
 			val = protoreflect.ValueOfInt64(1)
 		case protoreflect.Sint64Kind:
 			val = protoreflect.ValueOfInt64(1)
 		case protoreflect.Uint64Kind:
-			val = protoreflect.ValueOfInt64(1)
+			val = protoreflect.ValueOfUint64(1)
 		case protoreflect.Sfixed32Kind:
 			val = protoreflect.ValueOfInt32(1)
 		case protoreflect.Fixed32Kind:

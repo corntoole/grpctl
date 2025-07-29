@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"github.com/bufbuild/connect-go"
+	"github.com/davecgh/go-spew/spew"
+	"google.golang.org/grpc/metadata"
 	reflectconnectv1 "github.com/joshcarp/grpctl/internal/reflection/gen/go/v1/grpc_reflection_v1alphaconnect"
 	reflectconnect "github.com/joshcarp/grpctl/internal/reflection/gen/go/v1alpha1/grpc_reflection_v1alphaconnect"
 	"golang.org/x/net/http2"
@@ -53,10 +55,18 @@ func Reflect(ctx context.Context, baseurl string) (*descriptorpb.FileDescriptorS
 func ReflectV1alpha1(ctx context.Context, baseurl string) (*descriptorpb.FileDescriptorSet, error) {
 	client := reflectconnect.NewServerReflectionClient(client(false, plaintext(baseurl)), baseurl, connect.WithGRPC())
 	stream := client.ServerReflectionInfo(ctx)
+	mdd, ok := metadata.FromOutgoingContext(ctx)
+	if ok {
+		auth := mdd.Get("authorization")
+		if len(auth) > 0 {
+			stream.RequestHeader().Set("authorization", auth[0])
+		}
+	}
 	req := &reflectpb.ServerReflectionRequest{MessageRequest: &reflectpb.ServerReflectionRequest_ListServices{}}
 	if err := stream.Send(req); err != nil {
 		return nil, err
 	}
+	spew.Dump(stream.RequestHeader(), mdd)
 	resp, err := stream.Receive()
 	if err != nil {
 		return nil, err
